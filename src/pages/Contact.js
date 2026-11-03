@@ -1,20 +1,32 @@
 import React, { useState } from "react";
+import { postJSON } from "../api";
 
 function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const submitForm = (e) => {
+  const submitForm = async (e) => {
     e.preventDefault();
     const { name, email, message } = formData;
 
     if (!name || !email || !message) {
       alert("Please fill all the fields.");
-    } else {
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await postJSON("/api/enquiries", formData);
       alert(`Thank you ${name}. Your message has been submitted.`);
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -31,7 +43,9 @@ function Contact() {
         <label>Message</label>
         <textarea name="message" value={formData.message} onChange={handleChange}></textarea>
 
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Sending..." : "Submit"}
+        </button>
       </form>
     </div>
   );
