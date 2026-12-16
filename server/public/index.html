@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Gym | Member Access</title>
+<link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="header"><a class="brand" href="/" aria-label="Fit Gym home"><span class="brand-icon">F</span> FIT<span class="accent">GYM</span></a><span class="header-note">MEMBER ACCESS</span><button id="logout" class="outline" hidden>Logout</button></header>
+<main>
+<section id="auth" class="auth-layout">
+<div class="intro"><p class="kicker">FIT GYM</p><h1>YOUR FITNESS.<br><span class="accent">YOUR ACCOUNT.</span></h1><p>Sign in to your secure member dashboard or create an account to get started.</p><div class="secure"><span class="dot"></span> Secure account access</div></div>
+<div class="panel">
+<div class="tabs" role="group" aria-label="Account action"><button id="login-tab" class="tab active" aria-pressed="true">Sign in</button><button id="register-tab" class="tab" aria-pressed="false">Register</button></div>
+<h2 id="form-title">Welcome back</h2>
+<form id="auth-form">
+<div id="name-group" hidden><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Full name"></div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+<p id="password-hint" class="hint" hidden>At least 8 characters.</p>
+<button class="primary" type="submit" id="submit">Sign in</button>
+<p id="message" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+<section id="dashboard" class="dashboard" hidden>
+<p class="kicker">YOUR ACCOUNT</p><h1 id="welcome">Welcome</h1><p id="role" class="role"></p>
+<div class="dashboard-grid">
+<article class="panel"><h2>Account details</h2><dl><dt>Name</dt><dd id="profile-name"></dd><dt>Email</dt><dd id="profile-email"></dd><dt>Role</dt><dd id="profile-role"></dd></dl></article>
+<article class="panel"><h2>Access status</h2><p class="secure"><span class="dot"></span> Authenticated</p><p>Protected dashboard access is verified by the server.</p><p id="access-info"></p></article>
+</div>
+<section id="admin" hidden><h2>Admin dashboard</h2><div class="stats"><article class="panel"><p>Registered accounts</p><strong id="user-count">—</strong></article><article class="panel"><p>Gym members</p><strong id="member-count">—</strong></article><article class="panel"><p>Enquiries</p><strong id="enquiry-count">—</strong></article></div></section>
+<p id="dashboard-status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer>Fit Gym · Authentication &amp; Authorization</footer>
+</body></html>

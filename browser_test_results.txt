@@ -1,0 +1,6 @@
+DOM simulation with actual HTTP API (not visual browser rendering)
+PASS: Registration UI submits and displays success
+PASS: User login and dashboard
+PASS: Stored token verifies on initial load
+PASS: Logout removes token
+PASS: Admin login and database counts

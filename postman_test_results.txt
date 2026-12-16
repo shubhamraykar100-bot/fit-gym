@@ -1,0 +1,156 @@
+Assignment 4 — actual local MongoDB 7.0.14 integration test (not Atlas)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fit-gym-assignment-4@1.0.0 test:postman
+> node run-postman.js
+
+(node:103) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Fit Gym - Assignment 4 Authentication and Authorization
+
+→ Database health
+  GET http://127.0.0.1:5000/api/health [200 OK, 561B, 23ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  MongoDB connected
+
+→ Register new User
+  POST http://127.0.0.1:5000/api/auth/register [201 Created, 718B, 369ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Role is user and password stays private
+
+→ Duplicate registration denied
+  POST http://127.0.0.1:5000/api/auth/register [409 Conflict, 593B, 8ms]
+  ✓  Status is 409
+  ✓  Response is JSON
+
+→ Registration privilege escalation denied
+  POST http://127.0.0.1:5000/api/auth/register [400 Bad Request, 645B, 4ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Admin self-registration rejected
+
+→ Invalid registration denied
+  POST http://127.0.0.1:5000/api/auth/register [400 Bad Request, 743B, 3ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Validation errors returned
+
+→ Login with incorrect password
+  POST http://127.0.0.1:5000/api/auth/login [401 Unauthorized, 598B, 355ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ Login as User
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 961B, 360ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  User JWT issued
+
+→ Protected profile without token
+  GET http://127.0.0.1:5000/api/auth/me [401 Unauthorized, 520B, 4ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ Protected profile with invalid token
+  GET http://127.0.0.1:5000/api/auth/me [401 Unauthorized, 523B, 5ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ Authenticated User profile
+  GET http://127.0.0.1:5000/api/auth/me [200 OK, 628B, 8ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  User profile private fields omitted
+
+→ User dashboard allowed
+  GET http://127.0.0.1:5000/api/user/dashboard [200 OK, 659B, 4ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Dashboard identifies user
+
+→ Admin dashboard rejects User
+  GET http://127.0.0.1:5000/api/admin/dashboard [403 Forbidden, 517B, 6ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Member listing rejects User
+  GET http://127.0.0.1:5000/api/members [403 Forbidden, 517B, 5ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Member insertion rejects User
+  POST http://127.0.0.1:5000/api/members [403 Forbidden, 517B, 5ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Login as pre-created Admin
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 948B, 352ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Admin role and JWT returned
+
+→ Authenticated Admin profile
+  GET http://127.0.0.1:5000/api/auth/me [200 OK, 614B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Admin profile
+
+→ Admin dashboard allowed
+  GET http://127.0.0.1:5000/api/admin/dashboard [200 OK, 578B, 9ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Counts returned
+
+→ Admin lists members
+  GET http://127.0.0.1:5000/api/members [200 OK, 477B, 7ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Member array returned
+
+→ Admin creates member
+  POST http://127.0.0.1:5000/api/members [201 Created, 741B, 9ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Member ID returned
+
+→ Admin aggregates members
+  GET http://127.0.0.1:5000/api/members/stats [200 OK, 533B, 7ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Aggregate includes inserted member
+
+→ Admin deletes temporary member
+  DELETE http://127.0.0.1:5000/api/members/6b22c0da805cf98b1ea6de04 [200 OK, 537B, 7ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+
+→ Admin lists enquiries
+  GET http://127.0.0.1:5000/api/enquiries [200 OK, 477B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Enquiry array returned
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                22 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                22 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                58 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1963ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 2.3kB (approx)                             │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 70ms [min: 3ms, max: 369ms, s.d.: 135ms] │
+└─────────────────────────────────────────────────────────────────┘
+PASS: Login and dashboard HTML and JavaScript served successfully.
