@@ -1,0 +1,22 @@
+{
+  "name": "fit-gym-assignment-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fit Gym REST API — Assignment 2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "test:postman": "node run-postman.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}

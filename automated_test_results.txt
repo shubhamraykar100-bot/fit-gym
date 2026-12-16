@@ -1,0 +1,20 @@
+
+> fit-gym-assignment-2@1.0.0 test
+> node --test
+
+✔ health endpoint (33.671439ms)
+✔ members CRUD lifecycle (28.8768ms)
+✔ members rejects invalid input (11.276339ms)
+✔ enquiries CRUD lifecycle (13.270341ms)
+✔ enquiries rejects invalid input (5.61838ms)
+✔ rejects unsupported member plan (1.529833ms)
+✔ rejects invalid JSON (1.659388ms)
+✔ returns JSON 404 for unknown routes (1.419838ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.840927

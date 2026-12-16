@@ -1,0 +1,145 @@
+
+> fit-gym-assignment-2@1.0.0 test:postman
+> node run-postman.js
+
+newman
+
+Fit Gym - Assignment 2 REST API
+
+→ Server health
+  GET http://127.0.0.1:33063/ [200 OK, 304B, 27ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  API is running
+
+❏ Member
+↳ Create Member
+  POST http://127.0.0.1:33063/api/members [201 Created, 511B, 12ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Created record has an ID
+  ✓  Location header is present
+
+↳ Read all Member
+  GET http://127.0.0.1:33063/api/members [200 OK, 447B, 2ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  List contains new record
+
+↳ Read one Member
+  GET http://127.0.0.1:33063/api/members/3ca22eec-cc31-42d8-bd7d-748a3eeca2db [200 OK, 445B, 3ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Returned ID matches
+
+↳ Update Member
+  PUT http://127.0.0.1:33063/api/members/3ca22eec-cc31-42d8-bd7d-748a3eeca2db [200 OK, 455B, 4ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Updated name is returned
+
+↳ Invalid update (400)
+  PUT http://127.0.0.1:33063/api/members/3ca22eec-cc31-42d8-bd7d-748a3eeca2db [400 Bad Request, 324B, 4ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Email validation error
+
+↳ Delete Member
+  DELETE http://127.0.0.1:33063/api/members/3ca22eec-cc31-42d8-bd7d-748a3eeca2db [200 OK, 307B, 3ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Deletion is confirmed
+
+↳ Read deleted Member (404)
+  GET http://127.0.0.1:33063/api/members/3ca22eec-cc31-42d8-bd7d-748a3eeca2db [404 Not Found, 270B, 3ms]
+  ✓  Status is 404
+  ✓  Response is JSON
+  ✓  Record not found error
+
+↳ Invalid create (400)
+  POST http://127.0.0.1:33063/api/members [400 Bad Request, 367B, 2ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Name and email errors
+
+❏ Enquiry
+↳ Create Enquiry
+  POST http://127.0.0.1:33063/api/enquiries [201 Created, 517B, 3ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Created record has an ID
+  ✓  Location header is present
+
+↳ Read all Enquiry
+  GET http://127.0.0.1:33063/api/enquiries [200 OK, 451B, 2ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  List contains new record
+
+↳ Read one Enquiry
+  GET http://127.0.0.1:33063/api/enquiries/9d57b58b-e405-4d59-be23-4475006535b7 [200 OK, 449B, 3ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Returned ID matches
+
+↳ Update Enquiry
+  PUT http://127.0.0.1:33063/api/enquiries/9d57b58b-e405-4d59-be23-4475006535b7 [200 OK, 463B, 3ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Updated name is returned
+
+↳ Invalid update (400)
+  PUT http://127.0.0.1:33063/api/enquiries/9d57b58b-e405-4d59-be23-4475006535b7 [400 Bad Request, 324B, 2ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Email validation error
+
+↳ Delete Enquiry
+  DELETE http://127.0.0.1:33063/api/enquiries/9d57b58b-e405-4d59-be23-4475006535b7 [200 OK, 307B, 2ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Deletion is confirmed
+
+↳ Read deleted Enquiry (404)
+  GET http://127.0.0.1:33063/api/enquiries/9d57b58b-e405-4d59-be23-4475006535b7 [404 Not Found, 270B, 1ms]
+  ✓  Status is 404
+  ✓  Response is JSON
+  ✓  Record not found error
+
+↳ Invalid create (400)
+  POST http://127.0.0.1:33063/api/enquiries [400 Bad Request, 367B, 2ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Name and email errors
+
+→ Malformed JSON (400)
+  POST http://127.0.0.1:33063/api/members [400 Bad Request, 273B, 3ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Malformed JSON error
+
+→ Unknown API route (404)
+  GET http://127.0.0.1:33063/api/unknown [404 Not Found, 269B, 1ms]
+  ✓  Status is 404
+  ✓  Response is JSON
+  ✓  Route not found
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              19 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              19 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              59 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 393ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.44kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 27ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘
