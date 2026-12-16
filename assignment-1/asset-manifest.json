@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/fit-gym/assignment-1/static/css/main.4316dcaa.css",
+    "main.js": "/fit-gym/assignment-1/static/js/main.33258bc8.js",
+    "index.html": "/fit-gym/assignment-1/index.html",
+    "main.4316dcaa.css.map": "/fit-gym/assignment-1/static/css/main.4316dcaa.css.map",
+    "main.33258bc8.js.map": "/fit-gym/assignment-1/static/js/main.33258bc8.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4316dcaa.css",
+    "static/js/main.33258bc8.js"
+  ]
+}
