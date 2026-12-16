@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fitgym-assignment7-api
+    runtime: docker
+    branch: assignment-7
+    plan: free
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: fitgym_assignment7
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: HOST
+        value: 0.0.0.0

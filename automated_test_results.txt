@@ -1,0 +1,35 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fit-gym-assignment-7@1.0.0 test
+> node --test
+
+✔ registration normalizes name and email; defaults to user (2.968369ms)
+✔ admin self-registration is rejected (0.348283ms)
+✔ invalid credentials are rejected (0.186039ms)
+✔ bcrypt 72-byte limit checked (0.237595ms)
+✔ JWT verifies correct subject and role (7.355199ms)
+✔ JWT with wrong signing secret is denied (1.915093ms)
+✔ malformed JWT is denied (0.361618ms)
+✔ public user serialization omits password hash (0.290265ms)
+✔ bcrypt hashes and verifies credentials (87.872427ms)
+✔ database filtering remains valid (0.84232ms)
+✔ invalid member remains rejected (0.498375ms)
+✔ Allow exact Vercel production origin (3.861845ms)
+✔ Allow localhost dev and normalize trailing slash (0.45314ms)
+✔ Reject wildcard and paths (0.787858ms)
+✔ Reject insecure remote HTTP (0.449092ms)
+✔ Admin-only lifecycle routes, persisted fields and CORS preflight (688.072092ms)
+✔ Membership transition allows approval, pause and resumption (2.75614ms)
+✔ Cancelled membership is terminal and pending cannot be paused (0.462859ms)
+✔ Lifecycle rejects unknown status and protects other fields (0.817925ms)
+✔ Enquiry resolution requires a nonblank reply (2.09464ms)
+✔ Status filters reject unsupported values and arrays (0.528051ms)
+✔ MongoDB models default to pending/open and reject invalid states (59.913172ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2782.28588
