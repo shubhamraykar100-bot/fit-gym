@@ -1,0 +1,5 @@
+PASS: Assignment 6 health endpoint
+PASS: Exact frontend origin allowed for preflight
+PASS: Unexpected origin rejected
+PASS: Cross-origin login and JWT request
+PASS: Included local React production bundle served

@@ -1,0 +1,265 @@
+Assignment 6 — actual local Node/MongoDB integration test (not Docker or cloud)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fit-gym-assignment-6@1.0.0 test:postman
+> node run-postman.js
+
+(node:102) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Fit Gym - Assignment 6 Deployment API Verification
+
+→ Database health
+  GET http://127.0.0.1:5000/api/health [200 OK, 561B, 23ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  MongoDB connected
+
+→ Register new User
+  POST http://127.0.0.1:5000/api/auth/register [201 Created, 717B, 380ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Role is user and password stays private
+
+→ Duplicate registration denied
+  POST http://127.0.0.1:5000/api/auth/register [409 Conflict, 593B, 5ms]
+  ✓  Status is 409
+  ✓  Response is JSON
+
+→ Registration privilege escalation denied
+  POST http://127.0.0.1:5000/api/auth/register [400 Bad Request, 645B, 3ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Admin self-registration rejected
+
+→ Invalid registration denied
+  POST http://127.0.0.1:5000/api/auth/register [400 Bad Request, 743B, 3ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Validation errors returned
+
+→ Login with incorrect password
+  POST http://127.0.0.1:5000/api/auth/login [401 Unauthorized, 598B, 305ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ Login as User
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 960B, 304ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  User JWT issued
+
+→ Protected profile without token
+  GET http://127.0.0.1:5000/api/auth/me [401 Unauthorized, 520B, 4ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ Protected profile with invalid token
+  GET http://127.0.0.1:5000/api/auth/me [401 Unauthorized, 523B, 5ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ Authenticated User profile
+  GET http://127.0.0.1:5000/api/auth/me [200 OK, 627B, 7ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  User profile private fields omitted
+
+→ User dashboard allowed
+  GET http://127.0.0.1:5000/api/user/dashboard [200 OK, 658B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Dashboard identifies user
+
+→ Admin dashboard rejects User
+  GET http://127.0.0.1:5000/api/admin/dashboard [403 Forbidden, 517B, 4ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Member listing rejects User
+  GET http://127.0.0.1:5000/api/members [403 Forbidden, 517B, 6ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Member insertion rejects User
+  POST http://127.0.0.1:5000/api/members [403 Forbidden, 517B, 9ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Guest cannot submit membership
+  POST http://127.0.0.1:5000/api/my/memberships [401 Unauthorized, 520B, 3ms]
+  ✓  Status is 401
+  ✓  Response is JSON
+
+→ User submits membership from frontend API
+  POST http://127.0.0.1:5000/api/my/memberships [201 Created, 698B, 9ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Identity comes from authenticated account
+
+→ User submits temporary membership
+  POST http://127.0.0.1:5000/api/my/memberships [201 Created, 690B, 13ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+
+→ User reads own membership data
+  GET http://127.0.0.1:5000/api/my/memberships [200 OK, 929B, 8ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Both memberships are returned
+
+→ Reject invalid membership plan
+  POST http://127.0.0.1:5000/api/my/memberships [400 Bad Request, 572B, 5ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+
+→ User submits enquiry from frontend API
+  POST http://127.0.0.1:5000/api/my/enquiries [201 Created, 703B, 7ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Enquiry is tied to account
+
+→ User submits temporary enquiry
+  POST http://127.0.0.1:5000/api/my/enquiries [201 Created, 693B, 4ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+
+→ User reads own enquiry data
+  GET http://127.0.0.1:5000/api/my/enquiries [200 OK, 937B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Both enquiries returned
+
+→ Create second User
+  POST http://127.0.0.1:5000/api/auth/register [201 Created, 731B, 319ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+
+→ Login second User
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 974B, 354ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+
+→ Second User cannot see first User memberships
+  GET http://127.0.0.1:5000/api/my/memberships [200 OK, 502B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  No memberships belonging to second User yet
+
+→ Second User cannot see first User enquiries
+  GET http://127.0.0.1:5000/api/my/enquiries [200 OK, 502B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  No enquiries belonging to second User yet
+
+→ User cannot update admin member route
+  PUT http://127.0.0.1:5000/api/members/6b22d0dfc3ed067659e8125b [403 Forbidden, 517B, 4ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ User cannot delete admin enquiry route
+  DELETE http://127.0.0.1:5000/api/enquiries/6b22d0dfc3ed067659e81264 [403 Forbidden, 517B, 5ms]
+  ✓  Status is 403
+  ✓  Response is JSON
+
+→ Login as pre-created Admin
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 948B, 322ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Admin role and JWT returned
+
+→ Authenticated Admin profile
+  GET http://127.0.0.1:5000/api/auth/me [200 OK, 614B, 4ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Admin profile
+
+→ Admin dashboard allowed
+  GET http://127.0.0.1:5000/api/admin/dashboard [200 OK, 578B, 7ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Counts returned
+
+→ Admin lists members
+  GET http://127.0.0.1:5000/api/members [200 OK, 929B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Member array returned
+
+→ Admin creates member
+  POST http://127.0.0.1:5000/api/members [201 Created, 765B, 6ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Member ID returned
+
+→ Admin aggregates members
+  GET http://127.0.0.1:5000/api/members/stats [200 OK, 587B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Aggregate includes inserted member
+
+→ Admin deletes temporary member
+  DELETE http://127.0.0.1:5000/api/members/6b22d0e1c3ed067659e8127e [200 OK, 562B, 8ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+
+→ Admin lists enquiries
+  GET http://127.0.0.1:5000/api/enquiries [200 OK, 937B, 10ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Enquiry array returned
+
+→ Admin updates User membership
+  PUT http://127.0.0.1:5000/api/members/6b22d0dfc3ed067659e8125b [200 OK, 721B, 10ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Updated plan
+
+→ Admin updates User enquiry
+  PUT http://127.0.0.1:5000/api/enquiries/6b22d0dfc3ed067659e81264 [200 OK, 720B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Updated message
+
+→ Admin deletes temporary membership
+  DELETE http://127.0.0.1:5000/api/members/6b22d0dfc3ed067659e8125e [200 OK, 562B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+
+→ Admin deletes temporary enquiry
+  DELETE http://127.0.0.1:5000/api/enquiries/6b22d0dfc3ed067659e81267 [200 OK, 562B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+
+→ User sees updated membership after deletion
+  GET http://127.0.0.1:5000/api/my/memberships [200 OK, 723B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Only updated original remains
+
+→ User sees updated enquiry after deletion
+  GET http://127.0.0.1:5000/api/my/enquiries [200 OK, 722B, 8ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Only updated original remains
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                42 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                42 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │               108 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 2.8s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 6.64kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 3ms, max: 380ms, s.d.: 113ms] │
+└─────────────────────────────────────────────────────────────────┘

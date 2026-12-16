@@ -1,0 +1,106 @@
+name: Assignment 6 CI-CD
+
+on:
+  push:
+    branches: [assignment-6]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fitgym-assignment6-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+      - name: Backend unit tests
+        working-directory: server
+        run: |
+          npm ci
+          npm test
+      - name: Build React frontend
+        working-directory: client
+        env:
+          CI: "true"
+          INLINE_RUNTIME_CHUNK: "false"
+          GENERATE_SOURCEMAP: "false"
+        run: |
+          npm ci
+          npm test -- --watchAll=false --runInBand
+          npm run build
+      - name: Build Docker image
+        run: |
+          rm -rf server/public
+          cp -r client/build server/public
+          docker build -t fitgym-assignment6:ci ./server
+      - name: Test Docker container with temporary MongoDB
+        working-directory: server
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MONGO_URI=mongodb://127.0.0.1:27017
+          export DB_NAME=fitgym_assignment6
+          export JWT_SECRET=$(node -e "console.log(require('crypto').randomBytes(48).toString('hex'))")
+          export PORT=5000
+          export HOST=0.0.0.0
+          export FRONTEND_URL=https://fitgym-ci.example
+          export POSTMAN_ADMIN_EMAIL=admin@fitgym.example
+          ADMIN_RESULT=$(docker run --rm --network host -e MONGO_URI -e DB_NAME fitgym-assignment6:ci node create-admin.js)
+          export POSTMAN_ADMIN_PASSWORD=$(printf '%s\n' "$ADMIN_RESULT" | sed -n 's/^One-time displayed password: //p')
+          test -n "$POSTMAN_ADMIN_PASSWORD"
+          echo "::add-mask::$POSTMAN_ADMIN_PASSWORD"
+          echo "::add-mask::$JWT_SECRET"
+          unset ADMIN_RESULT
+          docker run -d --name fitgym-ci --network host -e MONGO_URI -e DB_NAME -e JWT_SECRET -e PORT -e HOST -e FRONTEND_URL fitgym-assignment6:ci
+          trap 'docker logs fitgym-ci; docker rm -f fitgym-ci' EXIT
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5000/api/health; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:5000/api/health
+          curl --fail --silent --request OPTIONS --header 'Origin: https://fitgym-ci.example' --header 'Access-Control-Request-Method: POST' --header 'Access-Control-Request-Headers: authorization,content-type' http://127.0.0.1:5000/api/auth/login
+          npm run test:postman
+      - name: Test summary
+        if: always()
+        run: echo "CI builds React, runs backend tests, builds the Docker image, and executes the REST collection on an isolated database." >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-backend:
+    needs: test-and-build
+    if: github.ref == 'refs/heads/assignment-6'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request Render deployment of tested commit
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Deployment not configured: add RENDER_DEPLOY_HOOK to repository secrets." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$RENDER_DEPLOY_HOOK" == *\?* ]]; then separator='&'; else separator='?'; fi
+          curl --fail --silent --show-error --request POST --output /dev/null "${RENDER_DEPLOY_HOOK}${separator}ref=${GITHUB_SHA}"
+          echo "Render deployment requested for tested commit $GITHUB_SHA. Check Render Events for the final live status." >> "$GITHUB_STEP_SUMMARY"
+          echo "The separate Vercel project deploys the frontend through Git integration on assignment-6." >> "$GITHUB_STEP_SUMMARY"
