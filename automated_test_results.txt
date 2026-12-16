@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fit-gym-assignment-5@1.0.0 test
+> node --test
+
+✔ registration normalizes name and email; defaults to user (2.87534ms)
+✔ admin self-registration is rejected (0.426794ms)
+✔ invalid credentials are rejected (0.231249ms)
+✔ bcrypt 72-byte limit checked (0.266753ms)
+✔ JWT verifies correct subject and role (5.592615ms)
+✔ JWT with wrong signing secret is denied (4.448233ms)
+✔ malformed JWT is denied (0.184288ms)
+✔ public user serialization omits password hash (0.168424ms)
+✔ bcrypt hashes and verifies credentials (15.151868ms)
+✔ database filtering remains valid (0.561688ms)
+✔ invalid member remains rejected (0.539063ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 737.574169

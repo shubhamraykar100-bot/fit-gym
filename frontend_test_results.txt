@@ -1,0 +1,13 @@
+Compiled React UI DOM simulation against real HTTP API/MongoDB (not visual browser rendering).
+PASS: Registration UI
+PASS: User signs in
+PASS: Membership form saves to MongoDB
+PASS: Enquiry form saves to MongoDB
+PASS: User dashboard renders live records
+PASS: Token restored and verified
+PASS: Logout clears JWT
+PASS: Admin edits real membership
+PASS: Admin deletes real membership
+PASS: Admin edits real enquiry
+PASS: Admin deletes real enquiry
+PASS: No DOM script errors in this confirmation test

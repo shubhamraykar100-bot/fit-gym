@@ -1,0 +1,29 @@
+{
+  "name": "fit-gym-assignment-5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fit Gym frontend and authenticated API full-stack integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node create-admin.js",
+    "test": "node --test",
+    "test:postman": "node run-postman.js",
+    "setup": "node setup-env.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0",
+    "dotenv": "^16.4.7",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^7.5.0"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}
