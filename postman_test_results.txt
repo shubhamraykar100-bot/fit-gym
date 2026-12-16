@@ -1,0 +1,188 @@
+Assignment 3 — actual local MongoDB 7.0.14 integration test (not Atlas)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fit-gym-assignment-3@1.0.0 test:postman
+> node run-postman.js
+
+(node:78) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Fit Gym - Assignment 3 Database Integration
+
+→ Database connection health
+  GET http://127.0.0.1:5000/ [200 OK, 319B, 21ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Connected to MongoDB
+
+→ Insert member - Demo Zoya
+  POST http://127.0.0.1:5000/api/members [201 Created, 506B, 19ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  MongoDB ObjectId returned
+  ✓  Record has expected plan
+
+→ Insert member - Demo Aarav
+  POST http://127.0.0.1:5000/api/members [201 Created, 509B, 7ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  MongoDB ObjectId returned
+  ✓  Record has expected plan
+
+→ Insert member - Demo Meera
+  POST http://127.0.0.1:5000/api/members [201 Created, 507B, 4ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  MongoDB ObjectId returned
+  ✓  Record has expected plan
+
+→ Read inserted members
+  GET http://127.0.0.1:5000/api/members?email=fitgym-1797432401046-500861@example.com [200 OK, 893B, 11ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  All three inserted members are stored
+
+→ Filter members by basic plan
+  GET http://127.0.0.1:5000/api/members?plan=basic&email=fitgym-1797432401046-500861@example.com [200 OK, 673B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Exactly two basic members
+
+→ Sort members by name ascending
+  GET http://127.0.0.1:5000/api/members?email=fitgym-1797432401046-500861@example.com&sort=name&order=asc [200 OK, 893B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Names in ascending order
+
+→ Sort members by name descending
+  GET http://127.0.0.1:5000/api/members?email=fitgym-1797432401046-500861@example.com&sort=name&order=desc [200 OK, 893B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Names in descending order
+
+→ Filter and sort together
+  GET http://127.0.0.1:5000/api/members?plan=basic&email=fitgym-1797432401046-500861@example.com&sort=name&order=asc [200 OK, 673B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Correct filtered order
+
+→ Aggregate member count by plan
+  GET http://127.0.0.1:5000/api/members/stats?email=fitgym-1797432401046-500861@example.com [200 OK, 320B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Correct total and grouped counts
+
+→ Aggregate all members
+  GET http://127.0.0.1:5000/api/members/stats [200 OK, 320B, 3ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Total includes inserted members
+
+→ Read member using MongoDB ID
+  GET http://127.0.0.1:5000/api/members/6b22a451ca3b0b862b9fbf32 [200 OK, 452B, 5ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  ID matches inserted document
+
+→ Update member plan
+  PUT http://127.0.0.1:5000/api/members/6b22a451ca3b0b862b9fbf32 [200 OK, 455B, 9ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Plan changed and ID retained
+
+→ Aggregation after update
+  GET http://127.0.0.1:5000/api/members/stats?email=fitgym-1797432401046-500861@example.com [200 OK, 351B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Database counts reflect update
+
+→ Insert member - Demo Temporary
+  POST http://127.0.0.1:5000/api/members [201 Created, 511B, 6ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  MongoDB ObjectId returned
+  ✓  Record has expected plan
+
+→ Delete temporary member
+  DELETE http://127.0.0.1:5000/api/members/6b22a451ca3b0b862b9fbf42 [200 OK, 295B, 4ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Correct record deleted
+
+→ Deleted member is not found
+  GET http://127.0.0.1:5000/api/members/6b22a451ca3b0b862b9fbf42 [404 Not Found, 270B, 4ms]
+  ✓  Status is 404
+  ✓  Response is JSON
+
+→ Invalid member POST
+  POST http://127.0.0.1:5000/api/members [400 Bad Request, 412B, 8ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Validation details returned
+
+→ Invalid plan filter
+  GET http://127.0.0.1:5000/api/members?plan=invalid [400 Bad Request, 330B, 2ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+
+→ Invalid sorting field
+  GET http://127.0.0.1:5000/api/members?sort=password [400 Bad Request, 328B, 2ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+
+→ Invalid MongoDB ID
+  GET http://127.0.0.1:5000/api/members/not-an-id [400 Bad Request, 322B, 1ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+
+→ Insert enquiry
+  POST http://127.0.0.1:5000/api/enquiries [201 Created, 516B, 4ms]
+  ✓  Status is 201
+  ✓  Response is JSON
+  ✓  Enquiry ObjectId returned
+
+→ Filter and sort enquiries
+  GET http://127.0.0.1:5000/api/enquiries?email=fitgym-1797432401046-500861@example.com&sort=createdAt&order=desc [200 OK, 462B, 4ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Inserted enquiry found
+
+→ Read enquiry
+  GET http://127.0.0.1:5000/api/enquiries/6b22a451ca3b0b862b9fbf46 [200 OK, 460B, 4ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Correct enquiry
+
+→ Update enquiry
+  PUT http://127.0.0.1:5000/api/enquiries/6b22a451ca3b0b862b9fbf46 [200 OK, 464B, 6ms]
+  ✓  Status is 200
+  ✓  Response is JSON
+  ✓  Message changed
+
+→ Enquiry validation
+  POST http://127.0.0.1:5000/api/enquiries [400 Bad Request, 333B, 2ms]
+  ✓  Status is 400
+  ✓  Response is JSON
+  ✓  Missing message rejected
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              26 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              26 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              78 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 546ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 6.01kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 1ms, max: 21ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
+PASS: All three member records remained after restarting the API.

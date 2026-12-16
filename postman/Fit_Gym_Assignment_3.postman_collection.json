@@ -1,0 +1,725 @@
+{
+  "info": {
+    "name": "Fit Gym - Assignment 3 Database Integration",
+    "description": "Start the Assignment 3 API with your own Atlas connection. Run in order. Each run inserts fictional demo data with its own email; three members and one enquiry remain for screenshots. Only the temporary test member is deleted.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "member1",
+      "value": ""
+    },
+    {
+      "key": "member2",
+      "value": ""
+    },
+    {
+      "key": "member3",
+      "value": ""
+    },
+    {
+      "key": "temporaryMember",
+      "value": ""
+    },
+    {
+      "key": "enquiryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Database connection health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"runId\", Date.now().toString() + \"-\" + Math.floor(Math.random()*1000000));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Connected to MongoDB\", () => { pm.expect(pm.response.json().storage).to.eql(\"MongoDB\"); pm.expect(pm.response.json().connected).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Insert member - Demo Zoya",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Zoya\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"plan\": \"basic\",\n  \"phone\": \"9999900000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"MongoDB ObjectId returned\", () => { pm.expect(pm.response.json().id).to.match(/^[a-f0-9]{24}$/); });",
+              "pm.test(\"Record has expected plan\", () => { pm.expect(pm.response.json().plan).to.eql(\"basic\"); });",
+              "pm.collectionVariables.set(\"member1\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Insert member - Demo Aarav",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Aarav\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"plan\": \"premium\",\n  \"phone\": \"9999900000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"MongoDB ObjectId returned\", () => { pm.expect(pm.response.json().id).to.match(/^[a-f0-9]{24}$/); });",
+              "pm.test(\"Record has expected plan\", () => { pm.expect(pm.response.json().plan).to.eql(\"premium\"); });",
+              "pm.collectionVariables.set(\"member2\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Insert member - Demo Meera",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Meera\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"plan\": \"basic\",\n  \"phone\": \"9999900000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"MongoDB ObjectId returned\", () => { pm.expect(pm.response.json().id).to.match(/^[a-f0-9]{24}$/); });",
+              "pm.test(\"Record has expected plan\", () => { pm.expect(pm.response.json().plan).to.eql(\"basic\"); });",
+              "pm.collectionVariables.set(\"member3\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read inserted members",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?email=fitgym-{{runId}}@example.com",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"All three inserted members are stored\", () => { pm.expect(pm.response.json().length).to.eql(3); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter members by basic plan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?plan=basic&email=fitgym-{{runId}}@example.com",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Exactly two basic members\", () => { const rows=pm.response.json(); pm.expect(rows.length).to.eql(2); rows.forEach(r=>pm.expect(r.plan).to.eql(\"basic\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sort members by name ascending",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?email=fitgym-{{runId}}@example.com&sort=name&order=asc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Names in ascending order\", () => { pm.expect(pm.response.json().map(r=>r.name)).to.eql([\"Demo Aarav\",\"Demo Meera\",\"Demo Zoya\"]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sort members by name descending",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?email=fitgym-{{runId}}@example.com&sort=name&order=desc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Names in descending order\", () => { pm.expect(pm.response.json().map(r=>r.name)).to.eql([\"Demo Zoya\",\"Demo Meera\",\"Demo Aarav\"]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter and sort together",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?plan=basic&email=fitgym-{{runId}}@example.com&sort=name&order=asc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Correct filtered order\", () => { pm.expect(pm.response.json().map(r=>r.name)).to.eql([\"Demo Meera\",\"Demo Zoya\"]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aggregate member count by plan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/stats?email=fitgym-{{runId}}@example.com",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Correct total and grouped counts\", () => { const r=pm.response.json(); pm.expect(r.totalMembers).to.eql(3); pm.expect(r.byPlan).to.deep.eql([{plan:\"basic\",count:2},{plan:\"premium\",count:1}]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aggregate all members",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/stats",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Total includes inserted members\", () => { const r=pm.response.json(); pm.expect(r.totalMembers).to.be.at.least(3); pm.expect(r.byPlan.reduce((n,g)=>n+g.count,0)).to.eql(r.totalMembers); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read member using MongoDB ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/{{member1}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"ID matches inserted document\", () => { pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"member1\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update member plan",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/members/{{member1}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Zoya\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"phone\": \"9999900000\",\n  \"plan\": \"standard\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Plan changed and ID retained\", () => { pm.expect(pm.response.json().plan).to.eql(\"standard\"); pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"member1\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aggregation after update",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/stats?email=fitgym-{{runId}}@example.com",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Database counts reflect update\", () => { pm.expect(pm.response.json().byPlan).to.deep.eql([{plan:\"basic\",count:1},{plan:\"premium\",count:1},{plan:\"standard\",count:1}]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Insert member - Demo Temporary",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Temporary\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"plan\": \"basic\",\n  \"phone\": \"9999900000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"MongoDB ObjectId returned\", () => { pm.expect(pm.response.json().id).to.match(/^[a-f0-9]{24}$/); });",
+              "pm.test(\"Record has expected plan\", () => { pm.expect(pm.response.json().plan).to.eql(\"basic\"); });",
+              "pm.collectionVariables.set(\"temporaryMember\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete temporary member",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/members/{{temporaryMember}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Correct record deleted\", () => { pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"temporaryMember\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deleted member is not found",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/{{temporaryMember}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid member POST",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid\",\n  \"plan\": \"wrong\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Validation details returned\", () => { pm.expect(pm.response.json().details).to.have.property(\"email\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid plan filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?plan=invalid",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid sorting field",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members?sort=password",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid MongoDB ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/not-an-id",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Insert enquiry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/enquiries",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Enquirer\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"message\": \"Interested in a membership.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Enquiry ObjectId returned\", () => { pm.expect(pm.response.json().id).to.match(/^[a-f0-9]{24}$/); });",
+              "pm.collectionVariables.set(\"enquiryId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter and sort enquiries",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/enquiries?email=fitgym-{{runId}}@example.com&sort=createdAt&order=desc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Inserted enquiry found\", () => { pm.expect(pm.response.json().map(r=>r.id)).to.include(pm.collectionVariables.get(\"enquiryId\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read enquiry",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/enquiries/{{enquiryId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Correct enquiry\", () => { pm.expect(pm.response.json().name).to.eql(\"Demo Enquirer\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update enquiry",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/enquiries/{{enquiryId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Enquirer\",\n  \"email\": \"fitgym-{{runId}}@example.com\",\n  \"message\": \"Interested in the premium plan.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Message changed\", () => { pm.expect(pm.response.json().message).to.eql(\"Interested in the premium plan.\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enquiry validation",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/enquiries",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo\",\n  \"email\": \"demo@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Missing message rejected\", () => { pm.expect(pm.response.json().details).to.have.property(\"message\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

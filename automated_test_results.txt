@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> fit-gym-assignment-3@1.0.0 test
+> node --test
+
+✔ member input is normalized and validated (1.560948ms)
+✔ invalid member input is rejected (0.181734ms)
+✔ enquiry must contain a message (0.128614ms)
+✔ valid filter and ascending sort (0.239961ms)
+✔ default sort is newest first (0.1329ms)
+✔ invalid plan and sorting rejected (0.287823ms)
+✔ duplicate filters rejected (0.100261ms)
+✔ MongoDB operator query rejected (0.106049ms)
+✔ enquiry email filter normalized (0.204457ms)
+✔ aggregation rejects sorting queries (0.253021ms)
+✔ member model validates schema and serializes ObjectId (7.310663ms)
+✔ member model rejects unsupported plan (1.400386ms)
+✔ enquiry model validates schema (0.893384ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 300.860025
